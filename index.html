@@ -247,14 +247,14 @@ function show(){
  hits.forEach(function(h){
   var d=document.createElement('div');
   d.textContent=h;
-  d.style.cssText='padding:14px 16px;cursor:pointer;border-bottom:1px solid #eef2f7;font-size:16px';
+  d.style.cssText='padding:16px 18px;cursor:pointer;border-bottom:1px solid #eef2f7;font-size:18px;color:#0a2540;background:#fff;text-align:left';
   d.addEventListener('mousedown',function(e){e.preventDefault();inp.value=h;box.style.display='none'});
   d.addEventListener('touchstart',function(e){e.preventDefault();inp.value=h;box.style.display='none'},{passive:false});
   box.appendChild(d);
  });
  box.style.display='block';
 }
-inp.addEventListener('input',show);
+inp.addEventListener('input',show);inp.addEventListener('keyup',show);
 inp.addEventListener('focus',show);
 inp.addEventListener('blur',function(){setTimeout(function(){box.style.display='none'},200)});
 })();
